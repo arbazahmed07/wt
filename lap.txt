@@ -1,0 +1,132 @@
+//laptops.xml
+
+<?xml version="1.0"?>
+<laptops>
+    <laptop>
+        <brand>Dell</brand>
+        <model>Inspiron 15</model>
+        <price>50000</price>
+        <processor>i5</processor>
+    </laptop>
+
+    <laptop>
+        <brand>HP</brand>
+        <model>Pavilion</model>
+        <price>55000</price>
+        <processor>i7</processor>
+    </laptop>
+
+    <laptop>
+        <brand>Lenovo</brand>
+        <model>IdeaPad</model>
+        <price>45000</price>
+        <processor>i3</processor>
+    </laptop>
+
+    <laptop>
+        <brand>Asus</brand>
+        <model>VivoBook</model>
+        <price>48000</price>
+        <processor>i5</processor>
+    </laptop>
+
+    <laptop>
+        <brand>Acer</brand>
+        <model>Aspire</model>
+        <price>40000</price>
+        <processor>i3</processor>
+    </laptop>
+</laptops>
+
+
+// index.html
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop List</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Laptop Details</h2>
+
+Filter by Processor:
+<select id="filter" onchange="loadXML()">
+    <option value="all">All</option>
+    <option value="i3">i3</option>
+    <option value="i5">i5</option>
+    <option value="i7">i7</option>
+</select>
+
+<br><br>
+
+<table id="table">
+    <tr>
+        <th>Brand</th>
+        <th>Model</th>
+        <th>Price</th>
+        <th>Processor</th>
+    </tr>
+</table>
+
+<script>
+function loadXML() {
+    let xhr = new XMLHttpRequest();
+    xhr.open("GET", "laptops.xml", true);
+
+    xhr.onload = function() {
+        let xml = xhr.responseXML;
+        let laptops = xml.getElementsByTagName("laptop");
+        let filter = document.getElementById("filter").value;
+
+        let table = document.getElementById("table");
+
+        // Clear old rows
+        table.innerHTML = `
+            <tr>
+                <th>Brand</th>
+                <th>Model</th>
+                <th>Price</th>
+                <th>Processor</th>
+            </tr>
+        `;
+
+        for (let i = 0; i < laptops.length; i++) {
+            let brand = laptops[i].getElementsByTagName("brand")[0].textContent;
+            let model = laptops[i].getElementsByTagName("model")[0].textContent;
+            let price = laptops[i].getElementsByTagName("price")[0].textContent;
+            let processor = laptops[i].getElementsByTagName("processor")[0].textContent;
+
+            if (filter === "all" || filter === processor) {
+                let row = `
+                    <tr>
+                        <td>${brand}</td>
+                        <td>${model}</td>
+                        <td>${price}</td>
+                        <td>${processor}</td>
+                    </tr>
+                `;
+                table.innerHTML += row;
+            }
+        }
+    };
+
+    xhr.send();
+}
+
+// Load data initially
+window.onload = loadXML;
+</script>
+
+</body>
+</html>
+
+

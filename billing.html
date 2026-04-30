@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Billing</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Product Billing</h2>
+
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
+
+    <tr>
+        <td>Product 1</td>
+        <td>100</td>
+        <td><input type="number" min="0" value="0" onchange="calculate()"></td>
+        <td class="sub">0</td>
+    </tr>
+
+    <tr>
+        <td>Product 2</td>
+        <td>200</td>
+        <td><input type="number" min="0" value="0" onchange="calculate()"></td>
+        <td class="sub">0</td>
+    </tr>
+
+    <tr>
+        <td>Product 3</td>
+        <td>150</td>
+        <td><input type="number" min="0" value="0" onchange="calculate()"></td>
+        <td class="sub">0</td>
+    </tr>
+
+    <tr>
+        <td>Product 4</td>
+        <td>250</td>
+        <td><input type="number" min="0" value="0" onchange="calculate()"></td>
+        <td class="sub">0</td>
+    </tr>
+</table>
+
+<br>
+
+<h3>Grand Total: <span id="total">0</span></h3>
+
+<script>
+function calculate() {
+    let prices = [100, 200, 150, 250];
+    let quantities = document.querySelectorAll("input");
+    let subtotals = document.querySelectorAll(".sub");
+
+    let grandTotal = 0;
+
+    for (let i = 0; i < prices.length; i++) {
+        let qty = parseInt(quantities[i].value) || 0;
+
+        // Prevent negative values
+        if (qty < 0) {
+            qty = 0;
+            quantities[i].value = 0;
+        }
+
+        let subtotal = prices[i] * qty;
+        subtotals[i].innerText = subtotal;
+
+        grandTotal += subtotal;
+    }
+
+    document.getElementById("total").innerText = grandTotal;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Blog</title>
+    
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+        }
+
+        header,
+        footer {
+            background: lightgray;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav {
+            background: #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        .container {
+            display: flex;
+        }
+
+        .main {
+            width: 70%;
+            padding: 10px;
+        }
+
+        .sidebar {
+            width: 30%;
+            background: #f4f4f4;
+            padding: 10px;
+        }
+
+        /* Dark Mode */
+        .dark {
+            background: black;
+            color: white;
+        }
+
+        .dark header,
+        .dark footer,
+        .dark nav {
+            background: #333;
+            color: white;
+        }
+
+        .dark .sidebar {
+            background: #555;
+        }
+    </style>
+</head>
+
+<body id="body">
+
+    <header>
+        <h2>My Blog</h2>
+        <button onclick="toggleMode()">Toggle Dark Mode</button>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <div class="container">
+        <div class="main">
+            <h3>Main Article</h3>
+            <p>This is a simple blog article section.</p>
+        </div>
+
+        <div class="sidebar">
+            <h3>Sidebar</h3>
+            <p>Links / Info here</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Footer Content</p>
+    </footer>
+
+    <script>
+        function toggleMode() {
+            document
+                .getElementById("body")
+                .classList
+                .toggle("dark");
+        }
+    </script>
+
+</body>
+</html>
