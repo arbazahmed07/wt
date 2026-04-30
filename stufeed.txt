@@ -125,3 +125,12 @@ public class FeedbackServlet extends HttpServlet {
 
 </web-app>
 
+
+
+
+
+//cmd
+
+javac -cp "C:\apache-tomcat-11.0.21\lib\*" FeedbackServlet.java
+
+

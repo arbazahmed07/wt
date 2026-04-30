@@ -1,0 +1,108 @@
+//index.html
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order</title>
+
+    <script>
+        function calculateTotal() {
+            let pizza = document.getElementById("pizza").checked ? 200 : 0;
+            let burger = document.getElementById("burger").checked ? 150 : 0;
+            let coke = document.getElementById("coke").checked ? 50 : 0;
+
+            let total = pizza + burger + coke;
+
+            // Discount rule
+            if (total > 300) {
+                total = total - (0.1 * total); // 10% discount
+            }
+
+            document.getElementById("total").value = total;
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Food Menu</h2>
+
+    <form action="OrderServlet" method="post">
+
+        <input type="checkbox" id="pizza" name="item" value="Pizza"> Pizza - 200 <br>
+        <input type="checkbox" id="burger" name="item" value="Burger"> Burger - 150 <br>
+        <input type="checkbox" id="coke" name="item" value="Coke"> Coke - 50 <br><br>
+
+        <button type="button" onclick="calculateTotal()">Calculate Total</button><br><br>
+
+        Total: <input type="text" id="total" name="total" readonly><br><br>
+
+        <input type="submit" value="Place Order">
+    </form>
+</body>
+</html>
+
+
+
+//OrderServlet.java
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+
+public class OrderServlet extends HttpServlet {
+
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        String[] items = request.getParameterValues("item");
+        String total = request.getParameter("total");
+
+        request.setAttribute("items", items);
+        request.setAttribute("total", total);
+
+        RequestDispatcher rd = request.getRequestDispatcher("order.jsp");
+        rd.forward(request, response);
+    }
+}
+
+
+
+//order.jsp
+<%@ page contentType="text/xml" %>
+
+<order>
+    <items>
+        <%
+            String[] items = (String[]) request.getAttribute("items");
+            if (items != null) {
+                for (String i : items) {
+        %>
+            <item><%= i %></item>
+        <%
+                }
+            }
+        %>
+    </items>
+
+    <total>
+        <%= request.getAttribute("total") %>
+    </total>
+</order>
+
+//web.xml
+
+<web-app>
+
+    <servlet>
+        <servlet-name>OrderServlet</servlet-name>
+        <servlet-class>OrderServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>OrderServlet</servlet-name>
+        <url-pattern>/OrderServlet</url-pattern>
+    </servlet-mapping>
+
+</web-app>
+
+

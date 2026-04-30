@@ -1,0 +1,111 @@
+//index.html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <script>
+        function send(action) {
+            let item = document.getElementById("item").value;
+            let qty = document.getElementById("qty").value;
+
+            let xhr = new XMLHttpRequest();
+            xhr.open("GET", "CartServlet?action=" + action + "&item=" + item + "&qty=" + qty, true);
+
+            xhr.onload = function () {
+                document.getElementById("result").innerHTML = this.responseText;
+            };
+
+            xhr.send();
+        }
+    </script>
+</head>
+<body>
+
+<h2>Simple Cart</h2>
+
+Item: <input type="text" id="item"><br><br>
+Qty: <input type="number" id="qty"><br><br>
+
+<button onclick="send('add')">Add</button>
+<button onclick="send('view')">View</button>
+<button onclick="send('update')">Update</button>
+<button onclick="send('delete')">Delete</button>
+
+<div id="result"></div>
+
+</body>
+</html>
+
+
+
+//CartServlet.java
+
+
+import java.io.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import java.util.*;
+
+public class CartServlet extends HttpServlet {
+
+    // Simple cart storage
+    static HashMap<String, Integer> cart = new HashMap<>();
+
+    public void doGet(HttpServletRequest req, HttpServletResponse res)
+            throws IOException {
+
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+
+        String action = req.getParameter("action");
+        String item = req.getParameter("item");
+        String qtyStr = req.getParameter("qty");
+
+        int qty = 0;
+        if (qtyStr != null && !qtyStr.equals(""))
+            qty = Integer.parseInt(qtyStr);
+
+        if ("add".equals(action)) {
+            cart.put(item, qty);
+            out.println("Item Added");
+        }
+
+        else if ("view".equals(action)) {
+            out.println("<h3>Cart Items:</h3>");
+            for (String i : cart.keySet()) {
+                out.println(i + " : " + cart.get(i) + "<br>");
+            }
+        }
+
+        else if ("update".equals(action)) {
+            if (cart.containsKey(item)) {
+                cart.put(item, qty);
+                out.println("Item Updated");
+            } else {
+                out.println("Item not found");
+            }
+        }
+
+        else if ("delete".equals(action)) {
+            cart.remove(item);
+            out.println("Item Deleted");
+        }
+    }
+}
+
+
+
+
+//web.xml 
+
+<servlet>
+    <servlet-name>CartServlet</servlet-name>
+    <servlet-class>CartServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>CartServlet</servlet-name>
+    <url-pattern>/CartServlet</url-pattern>
+</servlet-mapping>
+
+
